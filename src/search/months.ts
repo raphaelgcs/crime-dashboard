@@ -27,7 +27,7 @@ export function getMonthsInRange(from: string, to: string): string[] {
   return months
 }
 
-const monthLabelFormat = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' })
+const monthLabelFormat = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' })
 
 export function formatMonthLabel(month: string): string {
   const [year, monthNumber] = month.split('-').map(Number)

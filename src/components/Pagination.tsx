@@ -18,7 +18,7 @@ export function Pagination({ page, pageCount, onPageChange }: PaginationProps) {
       >
         Previous
       </button>
-      <span className="text-slate-500 dark:text-slate-400 tabular-nums">
+      <span className="text-slate-500 dark:text-slate-400">
         Page {page} of {pageCount}
       </span>
       <button

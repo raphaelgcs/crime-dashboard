@@ -26,7 +26,7 @@ export function CrimeOverview({ crimes, from, to }: CrimeOverviewProps) {
   return (
     <section className="flex flex-col gap-6">
       <div>
-        <p className="text-5xl font-semibold tracking-tight tabular-nums">
+        <p className="text-5xl font-semibold tracking-tight">
           {crimes.length.toLocaleString('en-GB')}
         </p>
         <p className="mt-1 text-slate-600 dark:text-slate-400">
@@ -60,7 +60,7 @@ function CountList({ title, counts, formatLabel = (value) => value }: CountListP
           <li key={value} className="flex flex-col gap-1.5">
             <div className="flex justify-between gap-4 text-sm">
               <span className="text-slate-700 dark:text-slate-300">{formatLabel(value)}</span>
-              <span className="font-medium tabular-nums">{count.toLocaleString('en-GB')}</span>
+              <span className="font-medium">{count.toLocaleString('en-GB')}</span>
             </div>
             <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800">
               <div

@@ -41,7 +41,7 @@ export function CrimeTable({ crimes }: CrimeTableProps) {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-sm font-semibold">
           Crimes{' '}
-          <span className="font-normal text-slate-500 dark:text-slate-400 tabular-nums">
+          <span className="font-normal text-slate-500 dark:text-slate-400">
             ({filteredCrimes.length.toLocaleString('en-GB')})
           </span>
         </h2>
