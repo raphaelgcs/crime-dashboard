@@ -8,9 +8,9 @@ interface SearchBarProps {
   onSearch: (criteria: SearchCriteria) => void
 }
 
-const labelClassName = 'text-sm font-medium text-neutral-700'
+const labelClassName = 'text-sm font-medium text-slate-700 dark:text-slate-300'
 const inputClassName =
-  'h-10 rounded-md border border-neutral-300 bg-white px-3 text-sm outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900'
+  'h-10 rounded-md border border-slate-300 bg-white px-3 text-sm outline-none focus:border-accent focus:ring-1 focus:ring-accent dark:border-slate-700 dark:bg-slate-950 dark:focus:border-accent-soft dark:focus:ring-accent-soft'
 
 export function SearchBar({ criteria, onSearch }: SearchBarProps) {
   const [postcodesInput, setPostcodesInput] = useState(criteria.postcodes.join(', '))
@@ -30,7 +30,10 @@ export function SearchBar({ criteria, onSearch }: SearchBarProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+    <form
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900"
+    >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
         <div className="flex flex-col gap-1.5 sm:flex-1">
           <label htmlFor="postcodes" className={labelClassName}>
@@ -80,23 +83,25 @@ export function SearchBar({ criteria, onSearch }: SearchBarProps) {
         <button
           type="submit"
           disabled={!canSearch}
-          className="h-10 cursor-pointer rounded-md bg-neutral-900 px-5 text-sm font-medium text-white hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-40"
+          className="h-10 cursor-pointer rounded-md bg-slate-900 dark:bg-slate-100 px-5 text-sm font-medium text-white dark:text-slate-900 hover:bg-slate-700 dark:hover:bg-slate-300 disabled:cursor-not-allowed disabled:opacity-40"
         >
           Search
         </button>
       </div>
 
       {postcodes.invalid.length > 0 && (
-        <p className="text-sm text-red-600">
+        <p className="text-sm text-red-600 dark:text-red-400">
           Not valid postcodes, these will be ignored: {postcodes.invalid.join(', ')}
         </p>
       )}
 
       {hasTooManyPostcodes && (
-        <p className="text-sm text-red-600">Search up to {MAX_POSTCODES} postcodes at a time.</p>
+        <p className="text-sm text-red-600 dark:text-red-400">
+          Search up to {MAX_POSTCODES} postcodes at a time.
+        </p>
       )}
 
-      {rangeError && <p className="text-sm text-red-600">{rangeError}</p>}
+      {rangeError && <p className="text-sm text-red-600 dark:text-red-400">{rangeError}</p>}
     </form>
   )
 }

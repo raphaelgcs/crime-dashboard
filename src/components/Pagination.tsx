@@ -5,7 +5,7 @@ interface PaginationProps {
 }
 
 const buttonClassName =
-  'h-9 cursor-pointer rounded-md border border-neutral-300 px-3 hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-40'
+  'h-9 cursor-pointer rounded-md border border-slate-300 bg-white px-3 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800'
 
 export function Pagination({ page, pageCount, onPageChange }: PaginationProps) {
   return (
@@ -18,7 +18,7 @@ export function Pagination({ page, pageCount, onPageChange }: PaginationProps) {
       >
         Previous
       </button>
-      <span className="text-neutral-500 tabular-nums">
+      <span className="text-slate-500 dark:text-slate-400 tabular-nums">
         Page {page} of {pageCount}
       </span>
       <button

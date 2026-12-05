@@ -19,14 +19,14 @@ export function SearchStatus({ result }: SearchStatusProps) {
   return (
     <div role="status" className="flex flex-col gap-1 text-sm">
       {isLoading && (
-        <p className="text-neutral-500">
+        <p className="text-slate-500 dark:text-slate-400">
           Loading crime data
           {totalRequests > 0 && ` (${loadedRequests} of ${totalRequests} months loaded)`}...
         </p>
       )}
 
       {hasError && !isLoading && (
-        <p className="text-red-600">
+        <p className="text-red-600 dark:text-red-400">
           Some data failed to load, so any results shown are incomplete.{' '}
           <button
             type="button"
@@ -39,11 +39,13 @@ export function SearchStatus({ result }: SearchStatusProps) {
       )}
 
       {unknownPostcodes.length > 0 && (
-        <p className="text-red-600">Postcodes not found: {unknownPostcodes.join(', ')}</p>
+        <p className="text-red-600 dark:text-red-400">
+          Postcodes not found: {unknownPostcodes.join(', ')}
+        </p>
       )}
 
       {isEmpty && (
-        <p className="text-neutral-500">
+        <p className="text-slate-500 dark:text-slate-400">
           No crimes found for this period. Police data only covers about the last three years and is
           published two to three months after each month ends.
         </p>
