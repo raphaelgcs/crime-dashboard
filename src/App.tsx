@@ -1,3 +1,4 @@
+import { CrimeOverview } from './components/CrimeOverview'
 import { SearchBar } from './components/SearchBar'
 import { SearchStatus } from './components/SearchStatus'
 import { useCrimeSearch } from './crimes/useCrimeSearch'
@@ -8,6 +9,7 @@ function App() {
   const [criteria, setCriteria] = useSearchCriteria()
   const crimeSearch = useCrimeSearch(criteria)
   const hasPostcodes = criteria.postcodes.length > 0
+  const hasResults = !crimeSearch.isLoading && crimeSearch.crimes.length > 0
 
   return (
     <div className="min-h-svh bg-white text-neutral-900">
@@ -30,6 +32,8 @@ function App() {
             Enter one or more postcodes to see crime data.
           </p>
         )}
+
+        {hasResults && <CrimeOverview crimes={crimeSearch.crimes} />}
       </main>
     </div>
   )
