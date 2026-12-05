@@ -79,7 +79,7 @@ export function SearchBar({ criteria, onSearch }: SearchBarProps) {
         <button
           type="submit"
           disabled={!canSearch}
-          className="h-10 rounded-md bg-neutral-900 px-5 text-sm font-medium text-white hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-40"
+          className="h-10 cursor-pointer rounded-md bg-neutral-900 px-5 text-sm font-medium text-white hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-40"
         >
           Search
         </button>

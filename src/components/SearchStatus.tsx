@@ -9,7 +9,7 @@ export function SearchStatus({ result }: SearchStatusProps) {
   const isEmpty = !isLoading && !hasError && crimes.length === 0
 
   return (
-    <div className="flex flex-col gap-1 text-sm">
+    <div role="status" className="flex flex-col gap-1 text-sm">
       {isLoading && <p className="text-neutral-500">Loading crime data...</p>}
 
       {hasError && (

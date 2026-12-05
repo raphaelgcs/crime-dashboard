@@ -77,7 +77,7 @@ export function CrimeTable({ crimes }: CrimeTableProps) {
       )}
 
       <div className="overflow-x-auto rounded-lg border border-neutral-200">
-        <table className="w-full text-left text-sm">
+        <table className="w-full min-w-3xl text-left text-sm">
           <thead className="border-b border-neutral-200 bg-neutral-50 text-neutral-500">
             <tr>
               <th className={`${cellClassName} font-medium`}>Postcode</th>
