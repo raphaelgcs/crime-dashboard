@@ -26,3 +26,10 @@ export function getMonthsInRange(from: string, to: string): string[] {
   }
   return months
 }
+
+const monthLabelFormat = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' })
+
+export function formatMonthLabel(month: string): string {
+  const [year, monthNumber] = month.split('-').map(Number)
+  return monthLabelFormat.format(new Date(year, monthNumber - 1))
+}

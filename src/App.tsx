@@ -1,4 +1,5 @@
 import { CrimeOverview } from './components/CrimeOverview'
+import { CrimeTable } from './components/CrimeTable'
 import { SearchBar } from './components/SearchBar'
 import { SearchStatus } from './components/SearchStatus'
 import { useCrimeSearch } from './crimes/useCrimeSearch'
@@ -8,6 +9,7 @@ import { useSearchCriteria } from './search/useSearchCriteria'
 function App() {
   const [criteria, setCriteria] = useSearchCriteria()
   const crimeSearch = useCrimeSearch(criteria)
+  const searchKey = toSearchParams(criteria).toString()
   const hasPostcodes = criteria.postcodes.length > 0
   const hasResults = !crimeSearch.isLoading && crimeSearch.crimes.length > 0
 
@@ -19,21 +21,20 @@ function App() {
         </div>
       </header>
       <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6">
-        <SearchBar
-          key={toSearchParams(criteria).toString()}
-          criteria={criteria}
-          onSearch={setCriteria}
-        />
+        <SearchBar key={searchKey} criteria={criteria} onSearch={setCriteria} />
 
         {hasPostcodes ? (
           <SearchStatus result={crimeSearch} />
         ) : (
-          <p className="text-sm text-neutral-500">
-            Enter one or more postcodes to see crime data.
-          </p>
+          <p className="text-sm text-neutral-500">Enter one or more postcodes to see crime data.</p>
         )}
 
-        {hasResults && <CrimeOverview crimes={crimeSearch.crimes} />}
+        {hasResults && (
+          <>
+            <CrimeOverview crimes={crimeSearch.crimes} />
+            <CrimeTable key={searchKey} crimes={crimeSearch.crimes} />
+          </>
+        )}
       </main>
     </div>
   )
