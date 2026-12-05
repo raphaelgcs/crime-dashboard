@@ -14,7 +14,7 @@ export function SearchStatus({ result }: SearchStatusProps) {
     hasError,
     retryFailed,
   } = result
-  const isEmpty = !isLoading && !hasError && crimes.length === 0
+  const isEmpty = !isLoading && !hasError && totalRequests > 0 && crimes.length === 0
 
   return (
     <div role="status" className="flex flex-col gap-1 text-sm">
@@ -44,8 +44,8 @@ export function SearchStatus({ result }: SearchStatusProps) {
 
       {isEmpty && (
         <p className="text-neutral-500">
-          No crimes found for this period. Police data is usually published two to three months
-          after the month ends.
+          No crimes found for this period. Police data only covers about the last three years and is
+          published two to three months after each month ends.
         </p>
       )}
     </div>

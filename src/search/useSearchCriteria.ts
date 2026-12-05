@@ -15,7 +15,10 @@ export function useSearchCriteria() {
   }, [])
 
   const updateCriteria = (next: SearchCriteria) => {
-    window.history.pushState(null, '', `?${toSearchParams(next)}`)
+    const search = `?${toSearchParams(next)}`
+    if (search !== window.location.search) {
+      window.history.pushState(null, '', search)
+    }
     setCriteria(next)
   }
 

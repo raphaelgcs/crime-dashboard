@@ -1,4 +1,4 @@
-const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/
+const MONTH_PATTERN = /^[12]\d{3}-(0[1-9]|1[0-2])$/
 
 export function isValidMonth(value: string): boolean {
   return MONTH_PATTERN.test(value)
