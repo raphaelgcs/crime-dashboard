@@ -1,7 +1,7 @@
 import { useState, type SubmitEvent } from 'react'
 import { getCurrentMonth } from '../search/months'
 import { parsePostcodes } from '../search/parsePostcodes'
-import { getMonthRangeError, type SearchCriteria } from '../search/searchCriteria'
+import { getMonthRangeError, MAX_POSTCODES, type SearchCriteria } from '../search/searchCriteria'
 
 interface SearchBarProps {
   criteria: SearchCriteria
@@ -18,8 +18,9 @@ export function SearchBar({ criteria, onSearch }: SearchBarProps) {
   const [to, setTo] = useState(criteria.to)
 
   const postcodes = parsePostcodes(postcodesInput)
+  const hasTooManyPostcodes = postcodes.valid.length > MAX_POSTCODES
   const rangeError = getMonthRangeError(from, to)
-  const canSearch = postcodes.valid.length > 0 && rangeError === null
+  const canSearch = postcodes.valid.length > 0 && !hasTooManyPostcodes && rangeError === null
   const currentMonth = getCurrentMonth()
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
@@ -89,6 +90,10 @@ export function SearchBar({ criteria, onSearch }: SearchBarProps) {
         <p className="text-sm text-red-600">
           Not valid postcodes, these will be ignored: {postcodes.invalid.join(', ')}
         </p>
+      )}
+
+      {hasTooManyPostcodes && (
+        <p className="text-sm text-red-600">Search up to {MAX_POSTCODES} postcodes at a time.</p>
       )}
 
       {rangeError && <p className="text-sm text-red-600">{rangeError}</p>}

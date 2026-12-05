@@ -5,15 +5,37 @@ interface SearchStatusProps {
 }
 
 export function SearchStatus({ result }: SearchStatusProps) {
-  const { crimes, unknownPostcodes, isLoading, hasError } = result
+  const {
+    crimes,
+    unknownPostcodes,
+    loadedRequests,
+    totalRequests,
+    isLoading,
+    hasError,
+    retryFailed,
+  } = result
   const isEmpty = !isLoading && !hasError && crimes.length === 0
 
   return (
     <div role="status" className="flex flex-col gap-1 text-sm">
-      {isLoading && <p className="text-neutral-500">Loading crime data...</p>}
+      {isLoading && (
+        <p className="text-neutral-500">
+          Loading crime data
+          {totalRequests > 0 && ` (${loadedRequests} of ${totalRequests} months loaded)`}...
+        </p>
+      )}
 
-      {hasError && (
-        <p className="text-red-600">Some data could not be loaded. Please try again shortly.</p>
+      {hasError && !isLoading && (
+        <p className="text-red-600">
+          Some data failed to load, so any results shown are incomplete.{' '}
+          <button
+            type="button"
+            onClick={retryFailed}
+            className="cursor-pointer font-medium underline underline-offset-2"
+          >
+            Try again
+          </button>
+        </p>
       )}
 
       {unknownPostcodes.length > 0 && (

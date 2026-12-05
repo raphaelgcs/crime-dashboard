@@ -1,7 +1,11 @@
+import pLimit from 'p-limit'
 import { fetchJson, HttpError } from './fetchJson'
 import type { Coordinates } from './postcodes'
 
 const STREET_CRIMES_URL = 'https://data.police.uk/api/crimes-street/all-crime'
+const MAX_CONCURRENT_REQUESTS = 4
+
+const limitRequests = pLimit(MAX_CONCURRENT_REQUESTS)
 
 export interface StreetCrime {
   id: number
@@ -25,7 +29,9 @@ export async function fetchStreetCrimes(
   })
 
   try {
-    return await fetchJson<StreetCrime[]>(`${STREET_CRIMES_URL}?${params}`, signal)
+    return await limitRequests(() =>
+      fetchJson<StreetCrime[]>(`${STREET_CRIMES_URL}?${params}`, signal),
+    )
   } catch (error) {
     if (error instanceof HttpError && error.status === 404) {
       return []

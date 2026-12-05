@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { getCurrentMonth } from './months'
-import { parseSearchCriteria, toSearchParams } from './searchCriteria'
+import { MAX_POSTCODES, parseSearchCriteria, toSearchParams } from './searchCriteria'
 
 describe('parseSearchCriteria', () => {
   it('defaults to the current month with no postcodes', () => {
@@ -24,6 +24,12 @@ describe('parseSearchCriteria', () => {
     const criteria = parseSearchCriteria(new URLSearchParams('from=2020-01&to=2026-09'))
 
     expect(criteria.from).toBe('2025-10')
+  })
+
+  it('keeps at most the maximum number of postcodes', () => {
+    const params = new URLSearchParams('postcodes=E1 1AA,E1 2AA,E1 3AA,E1 4AA,E1 5AA,E1 6AA')
+
+    expect(parseSearchCriteria(params).postcodes).toHaveLength(MAX_POSTCODES)
   })
 
   it('reads back what toSearchParams writes', () => {

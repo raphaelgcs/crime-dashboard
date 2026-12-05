@@ -2,6 +2,7 @@ import { addMonths, getCurrentMonth, getMonthsInRange, isValidMonth } from './mo
 import { parsePostcodes } from './parsePostcodes'
 
 export const MAX_MONTHS_IN_RANGE = 12
+export const MAX_POSTCODES = 5
 
 export interface SearchCriteria {
   postcodes: string[]
@@ -15,7 +16,7 @@ function readMonth(params: URLSearchParams, key: string): string | null {
 }
 
 export function parseSearchCriteria(params: URLSearchParams): SearchCriteria {
-  const postcodes = parsePostcodes(params.get('postcodes') ?? '').valid
+  const postcodes = parsePostcodes(params.get('postcodes') ?? '').valid.slice(0, MAX_POSTCODES)
 
   const requestedTo = readMonth(params, 'to') ?? getCurrentMonth()
   const requestedFrom = readMonth(params, 'from') ?? requestedTo
