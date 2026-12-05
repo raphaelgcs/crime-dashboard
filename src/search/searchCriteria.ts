@@ -1,4 +1,4 @@
-import { addMonths, getCurrentMonth, isValidMonth } from './months'
+import { addMonths, getCurrentMonth, getMonthsInRange, isValidMonth } from './months'
 import { parsePostcodes } from './parsePostcodes'
 
 export const MAX_MONTHS_IN_RANGE = 12
@@ -36,4 +36,17 @@ export function toSearchParams(criteria: SearchCriteria): URLSearchParams {
     from: criteria.from,
     to: criteria.to,
   })
+}
+
+export function getMonthRangeError(from: string, to: string): string | null {
+  if (!isValidMonth(from) || !isValidMonth(to)) {
+    return 'Enter both months as YYYY-MM.'
+  }
+  if (from > to) {
+    return 'The start month must not be after the end month.'
+  }
+  if (getMonthsInRange(from, to).length > MAX_MONTHS_IN_RANGE) {
+    return `Choose a range of ${MAX_MONTHS_IN_RANGE} months or less.`
+  }
+  return null
 }
